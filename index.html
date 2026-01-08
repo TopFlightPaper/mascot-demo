@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Your Focus Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+        
+        .question {
+            font-size: 20px;
+            color: #2d3748;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option-btn {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+            transform: translateX(4px);
+        }
+        
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .mascot-display {
+            text-align: center;
+            margin: 32px 0;
+        }
+        
+        .mascot-icon {
+            font-size: 120px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .mascot-name {
+            font-size: 32px;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .mascot-title {
+            font-size: 18px;
+            color: #667eea;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        .mascot-desc {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease;
+            margin-top: 8px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #f7fafc;
+        }
+        
+        .progress {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+        
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-dot.active {
+            background: #667eea;
+            width: 24px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcome">
+            <h1>✨ Discover Your Focus Companion</h1>
+            <p class="subtitle">Answer a few questions to meet your personalized productivity mascot</p>
+            <button class="btn-primary" onclick="nextScreen('question1')">Begin Journey</button>
+        </div>
+
+        <!-- Question 1: Vibe -->
+        <div class="screen" id="question1">
+            <div class="progress">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+                <div class="progress-dot"></div>
+            </div>
+            <p class="question">What's your vibe right now?</p>
+            <div class="options">
+                <button class="option-btn" onclick="selectAnswer('vibe', 'calm')">🌙 Calm & Peaceful</button>
+                <button class="option-btn" onclick="selectAnswer('vibe', 'focus')">🎯 Focused & Driven</button>
+                <button class="option-btn" onclick="selectAnswer('vibe', 'energy')">⚡ Energized & Ready</button>
+            </div>
+        </div>
+
+        <!-- Question 2: Color -->
+        <div class="screen" id="question2">
+            <div class="progress">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot"></div>
+            </div>
+            <p class="question">Pick your color mood</p>
+            <div class="options">
+                <button class="option-btn" onclick="selectAnswer('color', 'soft')">🤍 Soft & Gentle</button>
+                <button class="option-btn" onclick="selectAnswer('color', 'bright')">🌟 Bright & Optimistic</button>
+                <button class="option-btn" onclick="selectAnswer('color', 'cool')">💙 Cool & Minimal</button>
+            </div>
+        </div>
+
+        <!-- Question 3: Style -->
+        <div class="screen" id="question3">
+            <div class="progress">
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+                <div class="progress-dot active"></div>
+            </div>
+            <p class="question">How do you want support to feel?</p>
+            <div class="options">
+                <button class="option-btn" onclick="selectAnswer('style', 'gentle')">🌸 Gentle & Nurturing</button>
+                <button class="option-btn" onclick="selectAnswer('style', 'playful')">🎨 Playful & Creative</button>
+                <button class="option-btn" onclick="selectAnswer('style', 'structured')">📐 Structured & Clear</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="results">
+            <h1>Meet Your Companion</h1>
+            <div class="mascot-display">
+                <span class="mascot-icon" id="mascotIcon"></span>
+                <div class="mascot-name" id="mascotName"></div>
+                <div class="mascot-title" id="mascotTitle"></div>
+                <p class="mascot-desc" id="mascotDesc"></p>
+            </div>
+            <button class="btn-primary" onclick="downloadMascot()">Save My Companion</button>
+            <button class="btn-secondary" onclick="restartQuiz()">Create Another</button>
+        </div>
+    </div>
+
+    <script>
+        const answers = {};
+        
+        const mascots = {
+            // Calm combinations
+            'calm-soft-gentle': {
+                icon: '🌙',
+                name: 'Luna',
+                title: 'The Moonlight Guide',
+                desc: 'Soft and serene, Luna helps you find peace in your daily rhythm. She glows gently, reminding you that calm productivity is powerful.',
+                category: 'Celestial'
+            },
+            'calm-soft-playful': {
+                icon: '🌿',
+                name: 'Moss',
+                title: 'The Gentle Sprout',
+                desc: 'Quiet but full of life, Moss grows alongside you. Patient and playful, they celebrate small wins and steady progress.',
+                category: 'Plant'
+            },
+            'calm-soft-structured': {
+                icon: '🦉',
+                name: 'Olive',
+                title: 'The Wise Owl',
+                desc: 'Thoughtful and organized, Olive brings calm clarity to your plans. With soft wisdom, they help you structure your thoughts peacefully.',
+                category: 'Woodland'
+            },
+            'calm-bright-gentle': {
+                icon: '⭐',
+                name: 'Stella',
+                title: 'The Bright Star',
+                desc: 'Radiating gentle warmth, Stella lights your path with kindness. She believes in you quietly but brightly.',
+                category: 'Celestial'
+            },
+            'calm-bright-playful': {
+                icon: '🌻',
+                name: 'Sunny',
+                title: 'The Sunflower Friend',
+                desc: 'Cheerful and grounding, Sunny turns toward the light. They bring joy to your calm moments with gentle playfulness.',
+                category: 'Plant'
+            },
+            'calm-bright-structured': {
+                icon: '🤖',
+                name: 'Pixel',
+                title: 'The Calm Bot',
+                desc: 'Efficient yet soothing, Pixel keeps things organized without stress. They hum quietly while helping you stay on track.',
+                category: 'Robot'
+            },
+            'calm-cool-gentle': {
+                icon: '🌊',
+                name: 'River',
+                title: 'The Flowing Guide',
+                desc: 'Gentle and constant, River moves with purpose. They remind you that progress flows naturally when you stay present.',
+                category: 'Celestial'
+            },
+            'calm-cool-playful': {
+                icon: '🍃',
+                name: 'Leaf',
+                title: 'The Drifting Companion',
+                desc: 'Light and free, Leaf floats with quiet curiosity. They bring a sense of play to peaceful moments.',
+                category: 'Plant'
+            },
+            'calm-cool-structured': {
+                icon: '🦌',
+                name: 'Ash',
+                title: 'The Forest Keeper',
+                desc: 'Poised and purposeful, Ash moves through life with quiet grace. They help you find structure in stillness.',
+                category: 'Woodland'
+            },
+
+            // Focus combinations
+            'focus-soft-gentle': {
+                icon: '☁️',
+                name: 'Nimbus',
+                title: 'The Cloud Thinker',
+                desc: 'Soft but focused, Nimbus hovers above distractions. They help you concentrate with gentle persistence.',
+                category: 'Celestial'
+            },
+            'focus-soft-playful': {
+                icon: '🌱',
+                name: 'Sprout',
+                title: 'The Growth Guide',
+                desc: 'Determined yet lighthearted, Sprout focuses on one thing at a time. They celebrate every bit of progress.',
+                category: 'Plant'
+            },
+            'focus-soft-structured': {
+                icon: '🦊',
+                name: 'Ember',
+                title: 'The Focused Fox',
+                desc: 'Sharp yet gentle, Ember stays on task with quiet determination. They keep you grounded and goal-oriented.',
+                category: 'Woodland'
+            },
+            'focus-bright-gentle': {
+                icon: '✨',
+                name: 'Spark',
+                title: 'The Light Keeper',
+                desc: 'Bright and attentive, Spark illuminates your priorities. They guide you toward what truly matters.',
+                category: 'Celestial'
+            },
+            'focus-bright-playful': {
+                icon: '🌵',
+                name: 'Spike',
+                title: 'The Resilient One',
+                desc: 'Bold and focused, Spike thrives in any environment. They bring energy and determination to your goals.',
+                category: 'Plant'
+            },
+            'focus-bright-structured': {
+                icon: '⚙️',
+                name: 'Gear',
+                title: 'The Precision Bot',
+                desc: 'Clear and efficient, Gear breaks down big tasks into manageable steps. They keep your productivity humming.',
+                category: 'Robot'
+            },
+            'focus-cool-gentle': {
+                icon: '🌌',
+                name: 'Orion',
+                title: 'The Star Navigator',
+                desc: 'Calm and purposeful, Orion helps you stay the course. They bring clarity to your direction.',
+                category: 'Celestial'
+            },
+            'focus-cool-playful': {
+                icon: '🍄',
+                name: 'Button',
+                title: 'The Curious Mushroom',
+                desc: 'Focused but fun, Button loves learning and growing. They keep your mind engaged and sharp.',
+                category: 'Plant'
+            },
+            'focus-cool-structured': {
+                icon: '🐻',
+                name: 'Atlas',
+                title: 'The Steady Bear',
+                desc: 'Strong and methodical, Atlas carries you through challenges. They believe in showing up every day.',
+                category: 'Woodland'
+            },
+
+            // Energy combinations
+            'energy-soft-gentle': {
+                icon: '☄️',
+                name: 'Comet',
+                title: 'The Swift Traveler',
+                desc: 'Fast yet graceful, Comet moves with purpose and joy. They energize you without overwhelming.',
+                category: 'Celestial'
+            },
+            'energy-soft-playful': {
+                icon: '🌸',
+                name: 'Bloom',
+                title: 'The Joyful Blossom',
+                desc: 'Energetic and delightful, Bloom bursts with creative energy. They make productivity feel like play.',
+                category: 'Plant'
+            },
+            'energy-soft-structured': {
+                icon: '🐿️',
+                name: 'Hazel',
+                title: 'The Busy Squirrel',
+                desc: 'Energized and organized, Hazel gets things done with enthusiasm. They love a good plan and quick wins.',
+                category: 'Woodland'
+            },
+            'energy-bright-gentle': {
+                icon: '☀️',
+                name: 'Sol',
+                title: 'The Sunshine Spirit',
+                desc: 'Warm and motivating, Sol radiates positive energy. They lift you up and keep you moving forward.',
+                category: 'Celestial'
+            },
+            'energy-bright-playful': {
+                icon: '🌈',
+                name: 'Prism',
+                title: 'The Colorful Creator',
+                desc: 'Vibrant and imaginative, Prism turns energy into action. They inspire bold ideas and colorful solutions.',
+                category: 'Plant'
+            },
+            'energy-bright-structured': {
+                icon: '🔋',
+                name: 'Volt',
+                title: 'The Power Bot',
+                desc: 'Charged and ready, Volt tackles tasks with electric efficiency. They keep your momentum strong.',
+                category: 'Robot'
+            },
+            'energy-cool-gentle': {
+                icon: '💫',
+                name: 'Nova',
+                title: 'The Bright Burst',
+                desc: 'Dynamic yet balanced, Nova brings fresh energy to your day. They help you shine without burning out.',
+                category: 'Celestial'
+            },
+            'energy-cool-playful': {
+                icon: '🌿',
+                name: 'Fern',
+                title: 'The Dancing Leaf',
+                desc: 'Lively and light, Fern moves with energetic grace. They make work feel like an adventure.',
+                category: 'Plant'
+            },
+            'energy-cool-structured': {
+                icon: '🦅',
+                name: 'Swift',
+                title: 'The Soaring Eagle',
+                desc: 'Powerful and precise, Swift sees the big picture. They help you act with clarity and confidence.',
+                category: 'Woodland'
+            }
+        };
+
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function selectAnswer(question, answer) {
+            answers[question] = answer;
+            
+            if (question === 'vibe') {
+                nextScreen('question2');
+            } else if (question === 'color') {
+                nextScreen('question3');
+            } else if (question === 'style') {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const key = `${answers.vibe}-${answers.color}-${answers.style}`;
+            const mascot = mascots[key];
+            
+            document.getElementById('mascotIcon').textContent = mascot.icon;
+            document.getElementById('mascotName').textContent = mascot.name;
+            document.getElementById('mascotTitle').textContent = mascot.title;
+            document.getElementById('mascotDesc').textContent = mascot.desc;
+            
+            nextScreen('results');
+        }
+
+        function downloadMascot() {
+            const key = `${answers.vibe}-${answers.color}-${answers.style}`;
+            const mascot = mascots[key];
+            
+            // Create a simple text file with mascot info
+            const content = `
+MY FOCUS COMPANION
+━━━━━━━━━━━━━━━━━━━━━━
+
+${mascot.icon}  ${mascot.name}
+${mascot.title}
+
+${mascot.desc}
+
+Category: ${mascot.category}
+Vibe: ${answers.vibe}
+Style: ${answers.style}
+
+Created: ${new Date().toLocaleDateString()}
+            `;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${mascot.name}-companion.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert(`${mascot.name} has been saved! Check your downloads folder.`);
+        }
+
+        function restartQuiz() {
+            Object.keys(answers).forEach(key => delete answers[key]);
+            nextScreen('welcome');
+        }
+    </script>
+</body>
+</html>
